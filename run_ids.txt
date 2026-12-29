@@ -1,0 +1,4 @@
+2026-12-29T10:03:28Z
+0dd9680c1a1d251f8e8dccd3406e7f3015cfe84645907aa61784c39990c8b860  ref.json
+0dc6621adbdec9b950e5d3b918bb83f9e7d38ec69cfff4843140e79487cc27af  /home/claude/bench/repo/bouquet_benchmarks.py
+3.13.18 2.5.3 1.18.1 x86_64

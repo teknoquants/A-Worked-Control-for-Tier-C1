@@ -1,33 +1,42 @@
 cff-version: 1.2.0
-message: "If you use this protocol or software, please cite it as below."
-title: 'Testing "A Chebyshev Sum over Odd Prime Powers": A Ready-to-Run Benchmark Protocol for Monte Carlo and Quantum Simulation Codes'
+message: "If you use this supplement or software, please cite it as below."
+title: "A Worked Control for Tier C1: One Positive and Four Negative Controls for Lattice Monte Carlo Codes"
 authors:
   - family-names: Cooperman
     given-names: Roger
     orcid: "https://orcid.org/0009-0009-5011-2135"
   - name: "A.E. Petrunina V.V."
     orcid: "https://orcid.org/0009-0002-4595-736X"
-date-released: 2026-12-26
+date-released: 2026-12-29
 type: software
 publisher:
   name: XISOSIS
-repository-code: "https://github.com/teknoquants/Testing-A-Chebyshev-Sum-over-Odd-Prime-Powerses"
-doi: "10.5281/zenodo.25692430"
-url: "https://doi.org/10.5281/zenodo.25692430"
+repository-code: "https://github.com/teknoquants/A-Worked-Control-for-Tier-C1"
+doi: "10.5281/zenodo.25755743"
+url: "https://doi.org/10.5281/zenodo.25755743"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25692430"
+    value: "10.5281/zenodo.25755743"
   - type: url
-    value: "https://www.alphaxiv.org/abs/2612.chebyshev-prime-powers-simulation-benchmarks"
-    description: "alphaXiv"
-  - type: url
-    value: "https://github.com/teknoquants/Testing-A-Chebyshev-Sum-over-Odd-Prime-Powerses"
+    value: "https://github.com/teknoquants/A-Worked-Control-for-Tier-C1"
     description: "GitHub repository"
+  - type: url
+    value: "https://www.alphaxiv.org/abs/2612.lattice-monte-carlo-control-benchmark"
+    description: "alphaXiv"
 keywords:
   - lattice gauge theory
   - Monte Carlo validation
+  - positive and negative controls
+  - fault injection
   - benchmark
-  - quantum simulation
-  - Wilson loops
   - prime numbers
 license: MIT
+references:
+  - type: software
+    title: 'Testing "A Chebyshev Sum over Odd Prime Powers": A Ready-to-Run Benchmark Protocol for Monte Carlo and Quantum Simulation Codes'
+    authors:
+      - family-names: Cooperman
+        given-names: Roger
+      - name: "A.E. Petrunina V.V."
+    doi: "10.5281/zenodo.25692430"
+    license: MIT
