@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{mathpazo}
+\usepackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- colours: black pages, shiny gold, silver-white ----------
+\definecolor{bg}{HTML}{000000}
+\definecolor{gold}{HTML}{F3D27A}
+\definecolor{goldlight}{HTML}{FFE9A8}
+\definecolor{silver}{HTML}{ECECF1}
+\definecolor{panel}{HTML}{141416}
+\definecolor{codebg}{HTML}{101012}
+\definecolor{orcidblue}{HTML}{6FA8E8}
+\pagecolor{bg}
+\color{silver}
+
+\titleformat{\section}{\Large\bfseries\color{gold}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{gold}}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{goldlight}}{}{0pt}{}[.]
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gold}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{gold}XISOSIS · Validation Protocol}
+\fancyhead[R]{\small\color{gold}Supplement S1: A Worked Control for Tier C1}
+\fancyfoot[C]{\small\color{gold}\thepage}
+
+% ---------- theorem environments in gold-framed panels ----------
+\newtheoremstyle{goldstyle}{4pt}{4pt}{\itshape}{}{\bfseries\color{gold}}{.}{0.5em}{}
+\theoremstyle{goldstyle}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheoremstyle{goldplain}{4pt}{4pt}{}{}{\bfseries\color{gold}}{.}{0.5em}{}
+\theoremstyle{goldplain}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem*{hypothesis}{Hypothesis LI}
+\tcolorboxenvironment{theorem}{enhanced,colback=panel,coltext=silver,colframe=gold,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\tcolorboxenvironment{hypothesis}{enhanced,colback=panel,coltext=silver,colframe=gold!60!black,boxrule=0.6pt,arc=2pt}
+\renewcommand{\qedsymbol}{\color{gold}$\blacksquare$}
+
+\lstdefinestyle{lean}{basicstyle=\ttfamily\color{silver},backgroundcolor=\color{codebg},
+  frame=single,rulecolor=\color{gold!50!black},keywordstyle=\color{gold}\bfseries,
+  commentstyle=\color{goldlight!70!gray}\itshape,
+  morekeywords={theorem,def,noncomputable,import,open,namespace,end,by,fun,have,show,calc,lemma,with,intro,exact,rw,unfold,constructor,obtain},
+  morecomment=[l]{--},morecomment=[s]{/-}{-/},columns=fullflexible,keepspaces=true,
+  breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\G}{\overline{G}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Res}{Res}
+
+\begin{document}
+\lstdefinestyle{shell}{basicstyle=\ttfamily\color{silver},backgroundcolor=\color{codebg},frame=single,rulecolor=\color{gold!50!black},columns=fullflexible,keepspaces=true,breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+\newtcolorbox{stepbox}[1]{enhanced,colback=panel,coltext=silver,colframe=gold,boxrule=0.6pt,arc=2pt,title={\bfseries #1},coltitle=bg,colbacktitle=gold}
+
+% ======================= FRONT PAGE =======================
+\thispagestyle{empty}
+\begin{center}
+{\small\color{gold}\textsc{XISOSIS · Validation Protocol · Supplement S1}}\\[2.2em]
+{\LARGE\bfseries\color{gold} A Worked Control for Tier C1:\\[0.4em]
+One Positive and Four Negative Controls\\[0.3em] for Lattice Monte Carlo Codes}\\[0.8em]
+{\normalsize\color{goldlight}Supplement to \emph{Testing ``A Chebyshev Sum over Odd Prime Powers'': A Ready-to-Run Benchmark Protocol for Monte Carlo and Quantum Simulation Codes}}\\[1.6em]
+{\large\bfseries Roger Cooperman}\\[0.1em]
+{\small\href{https://orcid.org/0009-0009-5011-2135}{\color{orcidblue}https://orcid.org/0009-0009-5011-2135}}\\[0.7em]
+{\large\bfseries A.E.~Petrunina V.V.}\\[0.1em]
+{\small\href{https://orcid.org/0009-0002-4595-736X}{\color{orcidblue}https://orcid.org/0009-0002-4595-736X}}\\[0.9em]
+{\color{goldlight}Vienna · 29 December 2026}\\[1.4em]
+\begin{tcolorbox}[enhanced,colback=panel,coltext=silver,colframe=gold,boxrule=0.6pt,arc=2pt,width=0.98\textwidth]
+\centering\small
+\textbf{\color{gold}GitHub:} \texttt{https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]}\\[0.3em]
+\textbf{\color{gold}DOI:} \texttt{https://doi.org/10.5281/zenodo.[DOI-PLACEHOLDER]}\\[0.3em]
+\textbf{\color{gold}alphaXiv:} \texttt{https://www.alphaxiv.org/abs/[ALPHAXIV-PLACEHOLDER]}
+\end{tcolorbox}
+\end{center}
+\vspace{0.6em}
+
+\begin{tcolorbox}[enhanced,colback=panel,coltext=silver,colframe=gold!70!black,boxrule=0.5pt,arc=2pt,title={\bfseries Abstract},coltitle=bg,colbacktitle=gold]
+A benchmark settles something only if it has been shown that it can fail. This supplement gives a complete control experiment for tier C1 of the protocol, the 2D $\Z_2$ lattice gauge realisation of the prime-bouquet model, which a tester runs before, and alongside, their own code. The positive control is a reference Metropolis chain that must pass. Four negative controls each inject one classic simulation bug: a mis-set coupling, a broken acceptance ratio, a non-ergodic update, and reused random seeds. Each bug is designed so that the wrong answer it converges to is known exactly, so the control checks both that the scoring detects the fault and that it detects it for the predicted reason. Settings, seeds and pass criteria are fixed in advance, the reference file is sealed by its hash, and the tester repeats the same four faults inside their own code as a fault-injection check of their own pipeline.
+\end{tcolorbox}
+
+\newpage
+\vspace{0.5em}
+\begin{tcolorbox}[enhanced,colback=panel,coltext=silver,colframe=gold!70!black,boxrule=0.5pt,arc=2pt,title={\bfseries Executive summary: reference control run of 29 December 2026},coltitle=bg,colbacktitle=gold]
+\small
+\textbf{\color{gold}Scope.} The mathematical results of the source paper~\cite{CS} (the exact sawtooth remainder, the sharp constant $-P'(s)$, the mean square $P''(2s)/3$, the limiting law under $\Q$-independence of $1/\log p$, and the residues and duality of $D_s$) rest on their proofs, which are complete and need no simulation. Its claim to new mathematics rests on those proofs and on its statement of what is new. This supplement is a practitioner's guide: it shows how to verify that a simulation code reproduces the model correctly, and that the verification can fail.
+
+\smallskip
+\textbf{\color{gold}Outcome.} The control works: the positive control passed all three criteria and each of the four negative controls failed, each for the reason it was designed to trigger. The two biased negative controls also converged to their own exactly predicted wrong values.
+
+\smallskip
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lllrl@{}}
+\toprule
+\color{gold}Control & \color{gold}Predicted & \color{gold}Measured & \color{gold}$z$ & \color{gold}Verdict (reason)\\
+\midrule
+Positive & $26.96113$ & $26.96259\pm0.00475$ & $0.31$ & PASS\\
+N1 wrong-beta & $27.16821$ & $27.16878\pm0.0050$ & $41.5$ & FAIL (bias)\\
+N2 half-acceptance & $20.27988$ & $20.26820\pm0.0124$ & $-540$ & FAIL (bias)\\
+N3 frozen-boundary & $28.47650$ & $28.47650$ exactly & -- & FAIL (zero variance)\\
+N4 seed-reuse & $26.96113$ & $26.95744$, $\rho_{\rm sc}=0$ & $-0.69$ & FAIL (not independent)\\
+\bottomrule
+\end{tabular}
+\end{center}
+$z$ is measured against the true target $26.9611283004$. Against their own predictions, N1 gives $z=+0.11$ and N2 gives $z=-0.94$. Positive control: $\chi^2/\mathrm{dof}=0.85$, $\rho_{\rm sc}=0.89$, $\tau_{\rm int}=0.68$ sweeps.
+
+\smallskip
+\textbf{\color{gold}Run identifiers.} Started 2026-12-29T10:03:28Z; wall time 4\,min\,5\,s on one x86\_64 core (Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1). Settings: $s=2$, $x=30$, $L=2$, 1000 thermalisation + 20\,000 measured sweeps, 10 replicas per variant, seeds 2026--2035.\\
+SHA-256 \texttt{ref.json}: \texttt{\footnotesize 0dd9680c1a1d251f8e8dccd3406e7f3015cfe84645907aa61784c39990c8b860}\\
+SHA-256 \texttt{bouquet\_benchmarks.py}: \texttt{\footnotesize 0dc6621adbdec9b950e5d3b918bb83f9e7d38ec69cfff4843140e79487cc27af}\\
+SHA-256 \texttt{control\_results.csv}: \texttt{\footnotesize 72a0305782dccdc462e59974304a48520d85e70462659ef5c5851eed627933fe}\\
+The per-replica results and run log are in \texttt{results/} of the repository.
+\end{tcolorbox}
+
+% ======================= 1 =======================
+\section{Why a control, and what this one establishes}
+
+A validation suite that every code passes proves nothing about the codes. A suite is informative only if it has \emph{power}: it must fail on codes that are wrong, for the reason they are wrong. This supplement turns the protocol's tier C1 into a controlled experiment with three properties an experimental physicist would demand.
+
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{A positive control.} A reference implementation, run under fixed settings, must pass all criteria. This shows that the targets, the estimators and the thresholds are consistent with one another.
+\item \textbf{Negative controls with known wrong answers.} Each injected bug changes the stationary distribution, or the error analysis, in a way that can be computed exactly. A pass on a negative control means the suite lacks power; a failure for the \emph{wrong} reason means the suite is detecting something other than what it claims.
+\item \textbf{Pre-registration and blinding.} All settings, seeds and criteria are fixed before any chain is run, and the reference file is identified by its hash. The tester cannot tune thresholds after seeing results.
+\end{itemize}
+
+\noindent The control establishes the suite's validity at one ladder level (L2). It does not certify any particular code; Section~\ref{sec:own} shows how the tester uses it to certify their own.
+
+% ======================= 2 =======================
+\section{Pre-registered settings}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.34\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\color{gold}Item & \color{gold}Fixed value\\
+\midrule
+Tier and level & C1, ladder level L2\\
+Vortex exponent, cutoff & $s=2$, $x=30$ (primes $2,3,5,\dots,29$: ten regions)\\
+Region size & $L=2$: $2\times2$ plaquettes, $12$ links per region, free boundary\\
+Couplings & $\beta_p=\operatorname{artanh}\bigl[(1-2p^{-2})^{1/4}\bigr]$, from \texttt{ref.json}\\
+Start, thermalisation, length & Cold start (all $U_\ell=+1$); $1000$ discarded sweeps; $20\,000$ measured sweeps\\
+Replicas and seeds & $R=10$ independent replicas, seeds $2026,\dots,2035$\\
+Observable & $G_U(30)$ from eq.~(1) of the protocol, measured every sweep\\
+Error estimate per replica & Binning into $20$ bins (bin length $1000$ sweeps $\gg\tau_{\rm int}$)\\
+Reference file & \texttt{ref.json} with SHA-256 prefix \texttt{0dd9680c1a1d251f}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Acceptance criteria (all three required)}
+Let $m_r\pm e_r$ be replica $r$'s mean and binned error, $\bar m$ their average, and $G^\ast$ the exact target.
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Bias:} $|z|\le3$, where $z=(\bar m-G^\ast)/E$ and $E=\operatorname{sd}(m_r)/\sqrt R$.
+\item \textbf{Honest error bars:} $0.3\le\chi^2/\mathrm{dof}\le2.1$, where $\chi^2/\mathrm{dof}=\frac1R\sum_r\bigl((m_r-G^\ast)/e_r\bigr)^2$. This is the central $95\%$ band of $\chi^2_{10}/10$.
+\item \textbf{Independent replicas:} $0.5\le\rho_{\rm sc}\le1.8$, where the scatter ratio $\rho_{\rm sc}=\operatorname{sd}(m_r)\big/\sqrt{\overline{e_r^{\,2}}}$ compares the observed spread of replica means with the spread their own error bars predict. For $R=10$ the sampling distribution of $\rho_{\rm sc}$ alone has a $95\%$ band of about $[0.55,1.45]$; the wider window allows for the noise in the $e_r$.
+\end{enumerate}
+
+% ======================= 3 =======================
+\section{Exact targets for the positive and negative controls}
+
+Every variant below converges to a value that is known exactly. For the coupling variants this follows from $\mathbb E[W_p]=(\tanh\beta)^{L^2}$ at the coupling actually sampled.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+\color{gold}Control & \color{gold}Injected fault & \color{gold}Chain samples & \color{gold}$\mathbb E[G_U(30)]$ & \color{gold}Shift\\
+\midrule
+Positive & none & the model & $26.9611283004$ & $0$\\
+N1 wrong-beta & every $\beta_p\to1.05\,\beta_p$ & $\beta_p'=1.05\beta_p$ & $27.1682121415$ & $+0.2071$\\
+N2 half-acceptance & accept $e^{-\beta\Sigma}$, not $e^{-2\beta\Sigma}$ & $\beta_p'=\beta_p/2$ & $20.2798794582$ & $-6.6812$\\
+N3 frozen-boundary & boundary links never updated & $\sigma_p\equiv+1$ & $28.4764985616$ & $+1.5154$\\
+N4 seed-reuse & all replicas use seed $2026$ & the model & $26.9611283004$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent N3's value is $\psi(30)$: with every boundary frozen at $+1$, no odd winding is ever taxed. N2's value follows because the faulty acceptance $\min(1,e^{-\beta\Sigma})$ is exactly the correct Metropolis rule at coupling $\beta/2$. For $p=2$ the single-loop expectations are $\mathbb E[\sigma_2]=0.5$ (positive, N4), $0.5418$ (N1), $0.0886$ (N2) and $1$ (N3).
+
+% ======================= 4 =======================
+\section{Procedure, step by step}
+
+\begin{stepbox}{Step 1. Seal the reference}
+\begin{lstlisting}[style=shell]
+python3 bouquet_benchmarks.py reference --tier C1 --s 2 --x 30 --L 2 > ref.json
+sha256sum ref.json        # must begin 0dd9680c1a1d251f
+python3 bouquet_benchmarks.py predict --s 2 --x 30 --L 2 > predictions.json
+\end{lstlisting}
+Record the hash in your lab notebook before running any chain. A different hash means a different reference, and the run is not this control.
+\end{stepbox}
+
+\begin{stepbox}{Step 2. Run the positive and negative controls}
+\begin{lstlisting}[style=shell]
+python3 bouquet_benchmarks.py control --s 2 --x 30 --L 2 \
+    --sweeps 20000 --therm 1000 --replicas 10 --seed0 2026 --out control_results.csv
+\end{lstlisting}
+This runs all five variants with ten replicas each, about four minutes on a laptop. It prints one line per variant: predicted value, measured mean and error, $z$, $\chi^2/\mathrm{dof}$, scatter ratio, $\tau_{\rm int}$ and the verdict, and writes every replica's result to \texttt{control\_results.csv}.
+\end{stepbox}
+
+\begin{stepbox}{Step 3. Check the control itself}
+The control is valid only if all of the following hold.
+\begin{enumerate}[leftmargin=1.5em]
+\item The positive control passes all three criteria.
+\item Each negative control fails, and for its own reason (Section~\ref{sec:neg}).
+\item Each negative control's measured mean agrees with its own predicted value in the table above, to within its error bar (N3 exactly). This shows the chain converged to the predicted wrong distribution, not merely to some wrong value.
+\end{enumerate}
+If any of these fails, stop: the fault is in the environment (Python, numpy, the RNG) or in the suite, not in your code.
+\end{stepbox}
+
+\begin{stepbox}{Step 4. Run your own code, then repeat it with the four faults injected}
+Implement tier C1 in your code with exactly the settings of Section~2. Run ten replicas with seeds $2026$--$2035$, and write one line per replica (\texttt{replica, seed, mean, error}). Then inject the four faults of Section~\ref{sec:neg} into \emph{your} code, one at a time, and run each the same way. Score every run with the same three criteria (Section~\ref{sec:own}).
+\end{stepbox}
+
+\begin{stepbox}{Step 5. Report}
+Fill in the report template of Section~\ref{sec:report}, attaching \texttt{control\_results.csv}, your own per-replica files, the hash, and the code version.
+\end{stepbox}
+
+% ======================= 5 =======================
+\section{The four negative controls, and the test that must catch each}\label{sec:neg}
+
+The numbers below are the expected sizes at the pre-registered settings. The measured per-sweep standard deviation of $G_U(30)$ is about $2.2$ and $\tau_{\rm int}\approx0.7$, so each replica's error is about $0.018$ and the combined error over ten replicas about $0.006$.
+
+\paragraph{N1: wrong coupling (a mis-set parameter)}
+The commonest real error: a coupling entered with the wrong convention, a factor lost in a unit conversion, or a table misread. Here every $\beta_p$ is $5\%$ too large. The chain is correct for the wrong theory, so it converges smoothly and its error bars are honest; only the mean moves, by $+0.207$. \emph{Caught by:} the bias test, with $z\approx+35$ expected ($z=+41.5$ in the reference run). The $\chi^2/\mathrm{dof}$ also fails, because the per-replica errors are honest about the wrong mean. The measured mean must match $27.16821$.
+
+\paragraph{N2: broken acceptance ratio (detailed balance violated for the intended action)}
+The acceptance uses $e^{-\beta\Sigma}$ instead of $e^{-2\beta\Sigma}$, a dropped factor of 2 in $\Delta S$. The chain still satisfies detailed balance, but for coupling $\beta/2$, so it equilibrates to a definite wrong state. \emph{Caught by:} bias, with $|z|$ in the hundreds ($z=-540$ in the reference run). The real check is that the measured mean matches $20.27988$: that confirms the diagnosis of ``factor-of-2 in $\Delta S$'' rather than some other fault.
+
+\paragraph{N3: non-ergodic update (a frozen sector)}
+The boundary links are never proposed for update, a typical consequence of a loop-bound off by one or an update mask applied to the wrong sublattice. Interior links still move, the acceptance rate looks normal, and the code runs without warnings, but every $\sigma_p$ stays at its cold-start value $+1$. \emph{Caught by:} zero variance of $G_U$, which the scorer flags as a frozen chain, and a measured mean of exactly $\psi(30)=28.47650$. A hot start would freeze the boundaries at random signs instead. Each replica would still show zero variance, and the replicas would also disagree with one another.
+
+\paragraph{N4: reused random seeds (replicas not independent)}
+Every replica uses seed $2026$, the result of a seed set once in a configuration file, or derived from a clock with one-second resolution. Each replica alone is correct and its mean is unbiased. But the ten replicas are identical, so their scatter is zero and averaging them gains nothing. A naive combination would claim an error ten times too small. \emph{Caught by:} the scatter ratio, $\rho_{\rm sc}=0$. A bias test that used each replica's own error bar would pass, and one that used the replica scatter would divide by zero. The scatter ratio names the fault directly, which is why the independence criterion is part of the protocol.
+
+\paragraph{What the controls do not cover}
+On this lattice local Metropolis decorrelates within about one sweep ($\tau_{\rm int}\approx0.7$), so a code that ignores autocorrelation in its error bars will \emph{pass} at level L2. That is a correct verdict, not a gap: the protocol tests autocorrelation handling where it matters, at level L3 ($s=4$, $x=100$, $L=4$) and beyond, and the same control command runs there with \texttt{--s 4 --x 100 --L 4}. Cluster algorithms, parallel tempering and hardware-specific faults need their own fault-injection controls.
+
+% ======================= 6 =======================
+\section{Using the control on your own code}\label{sec:own}
+
+The reference run shows that the \emph{suite} has power. To show that \emph{your pipeline} has power, the same four faults go into your own code.
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Unmodified code.} Expected: pass on all three criteria. This is your result at level L2.
+\item \textbf{Your code with N1, N2, N3 and N4 injected.} Expected: each fails, for its own reason, at its predicted value. If your pipeline lets one through, its analysis is blind to that class of bug, and its passing result on the unmodified code cannot rule that bug out.
+\item \textbf{Compare with the reference run.} Your unmodified code and the reference chain must agree with each other within errors, as well as with the exact target. A disagreement with the reference that both runs survive individually points to a different random-number generator, start or thermalisation, which you should report.
+\end{enumerate}
+
+\noindent Score each set of ten replica lines (columns \texttt{replica,seed,mean,error}) with the same three criteria:
+\begin{lstlisting}[style=shell]
+python3 bouquet_benchmarks.py score-replicas my_replicas.csv --target 26.9611283004
+\end{lstlisting}
+For a fault-injected run, pass the variant's predicted value from \texttt{predictions.json} as a second check: the run should fail against the true target and agree with its own prediction.
+
+% ======================= 7 =======================
+\section{Report template}\label{sec:report}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.21\textwidth}p{0.11\textwidth}p{0.11\textwidth}p{0.07\textwidth}p{0.08\textwidth}p{0.06\textwidth}p{0.17\textwidth}@{}}
+\toprule
+\color{gold}Run & \color{gold}Predicted & \color{gold}Measured & \color{gold}$z$ & \color{gold}$\chi^2$/dof & \color{gold}$\rho_{\rm sc}$ & \color{gold}Verdict (reason)\\
+\midrule
+Reference, positive & $26.96113$ & $26.96259$ & $0.31$ & $0.85$ & $0.89$ & PASS\\
+Reference, N1 & $27.16821$ & $27.16878$ & $41.5$ & $180$ & $0.96$ & FAIL (bias)\\
+Reference, N2 & $20.27988$ & $20.26820$ & $-540$ & $25560$ & $0.87$ & FAIL (bias)\\
+Reference, N3 & $28.47650$ & $28.47650$ & -- & -- & -- & FAIL (frozen)\\
+Reference, N4 & $26.96113$ & $26.95744$ & $-0.69$ & $0.05$ & $0.00$ & FAIL (seeds)\\
+\midrule
+Your code & $26.96113$ & & & & & \\
+Your code + N1 & $27.16821$ & & & & & \\
+Your code + N2 & $20.27988$ & & & & & \\
+Your code + N3 & $28.47650$ & & & & & \\
+Your code + N4 & $26.96113$ & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The reference rows are the run of 29 December 2026 (executive summary). Record also: code name and version, random-number generator, start type, SHA-256 of \texttt{ref.json}, and the date. A complete report is reproducible by anyone holding the same reference file.
+
+% ======================= 8 =======================
+\section{Origins}
+
+This supplement extends Section~8 (Scoring protocol) of the benchmark protocol~\cite{BP} with pre-registered positive and negative controls. The exact targets come from the model of~\cite{CS}; the exact $\Z_2$ Wilson-loop law is classical~\cite{Wegner}; the Metropolis rule is~\cite{Metropolis}; the autocorrelation analysis follows~\cite{Wolff}. The \texttt{control}, \texttt{predict} and \texttt{score-replicas} commands are in \texttt{bouquet\_benchmarks.py}, distributed with this supplement and with the protocol~\cite{BP}.
+
+\noindent\textbf{\color{gold}Repository:} \texttt{https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]}\\
+\textbf{\color{gold}DOI:} \texttt{https://doi.org/10.5281/zenodo.[DOI-PLACEHOLDER]}\\
+\textbf{\color{gold}alphaXiv:} \texttt{https://www.alphaxiv.org/abs/[ALPHAXIV-PLACEHOLDER]}\\
+\textbf{\color{gold}Licence:} MIT
+
+\begin{thebibliography}{9}\color{silver}
+\bibitem{BP} Roger Cooperman and A.E.~Petrunina V.V., \emph{Testing ``A Chebyshev Sum over Odd Prime Powers'': A Ready-to-Run Benchmark Protocol for Monte Carlo and Quantum Simulation Codes}, XISOSIS, Vienna, 26 December 2026, DOI 10.5281/zenodo.25692430.
+\bibitem{CS} Roger Cooperman and A.E.~Petrunina V.V., \emph{A Chebyshev Sum over Odd Prime Powers: The Sharp Constant $\sum_p\log p/p^s$ and the Linear Independence of $1/\log p$}, XISOSIS, Vienna, 26 December 2026, DOI 10.5281/zenodo.25682803.
+\bibitem{Metropolis} N.~Metropolis, A.W.~Rosenbluth, M.N.~Rosenbluth, A.H.~Teller and E.~Teller, Equation of state calculations by fast computing machines, \emph{J.\ Chem.\ Phys.} 21 (1953), 1087--1092.
+\bibitem{Wegner} F.J.~Wegner, Duality in generalized Ising models and phase transitions without local order parameters, \emph{J.\ Math.\ Phys.} 12 (1971), 2259--2272.
+\bibitem{Wolff} U.~Wolff, Monte Carlo errors with less errors, \emph{Comput.\ Phys.\ Commun.} 156 (2004), 143--153.
+\end{thebibliography}
+
+\end{document}
